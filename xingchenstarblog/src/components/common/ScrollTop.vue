@@ -44,7 +44,7 @@ onUnmounted(() => {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #409eff;
+  background-color: var(--primary-color);
   color: #fff;
   display: flex;
   align-items: center;

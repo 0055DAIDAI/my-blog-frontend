@@ -1,8 +1,12 @@
 :root {
   --text: #6b6375;
   --text-h: #08060d;
+  --text-secondary: #909399;
   --bg: #fff;
+  --bg-secondary: #f5f7fa;
+  --bg-tertiary: #f8f9fa;
   --border: #e5e4e7;
+  --border-light: #ebeef5;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
@@ -10,6 +14,15 @@
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  --card-bg: #fff;
+  --header-bg: var(--bg);
+  --header-shadow: rgba(0, 0, 0, 0.1);
+  --primary-color: var(--accent);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -25,17 +38,46 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  /* 增加过渡动画，切色更丝滑 */
+  transition: background-color 0.3s ease, color 0.3s ease;
+
   @media (max-width: 1024px) {
     font-size: 16px;
   }
 }
 
+/* 当 HTML 标签带有 .dark 类时，覆盖变量 */
+html.dark {
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --text-secondary: #6b7280;
+  --bg: #16171d;
+  --bg-secondary: #111217;
+  --bg-tertiary: #1a1b24;
+  --border: #2e303a;
+  --border-light: #2e303a;
+  --code-bg: #1f2028;
+  --accent: #c084fc;
+  --accent-bg: rgba(192, 132, 252, 0.15);
+  --accent-border: rgba(192, 132, 252, 0.5);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  --card-bg: #1e1f2a;
+  --header-bg: var(--bg);
+  --header-shadow: rgba(0, 0, 0, 0.3);
+}
+
+
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #9ca3af;
     --text-h: #f3f4f6;
+    --text-secondary: #6b7280;
     --bg: #16171d;
+    --bg-secondary: #111217;
+    --bg-tertiary: #1a1b24;
     --border: #2e303a;
+    --border-light: #2e303a;
     --code-bg: #1f2028;
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
@@ -43,6 +85,9 @@
     --social-bg: rgba(47, 48, 58, 0.5);
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --card-bg: #1e1f2a;
+    --header-bg: var(--bg);
+    --header-shadow: rgba(0, 0, 0, 0.3);
   }
 
   #social .button-icon {
@@ -52,13 +97,15 @@
 
 body {
   margin: 0;
+  background-color: var(--bg); /* 显式设置背景色，否则 body 可能是白的 */
+  color: var(--text);
+  min-height: 100vh;
 }
-
-h1,
-h2 {
+h1, h2 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
+  transition: color 0.3s ease;
 }
 
 h1 {
@@ -92,10 +139,14 @@ code,
 }
 
 code {
+  font-family: var(--mono);
   font-size: 15px;
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+  color: var(--text-h);
+  border-radius: 4px;
+  transition: background-color 0.3s;
 }
 
 .counter {
@@ -157,9 +208,7 @@ code {
 }
 
 #app {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
+  width: 100%;
   text-align: center;
   border-inline: 1px solid var(--border);
   min-height: 100svh;

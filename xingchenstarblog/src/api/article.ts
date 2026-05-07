@@ -1,30 +1,27 @@
-import request from '../utils/request'
-import type { ApiResponse } from '../types/api'
-import type { Article, ArticleListResponse, Category, Tag } from '../types/article'
+import request from '@/utils/request';
+import type { ArticleListData, CreateArticleReq, UpdateArticleReq, ArticleListParams } from '@/types/blog';
 
-// 获取文章列表
-export const getArticles = (params?: { page?: number; pageSize?: number; categoryId?: number; tagId?: number }) => {
-  return request.get<ApiResponse<ArticleListResponse>>('/articles', { params })
+// 获取管理端文章列表
+export function getAdminArticles(params?: ArticleListParams) {
+  return request.get('/admin/articles', { params });
 }
 
-// 获取文章详情
-export const getArticleById = (id: number) => {
-  return request.get<ApiResponse<Article>>(`/articles/${id}`)
+// 获取单篇文章详情（用于编辑回显）
+export function getArticleById(id: number) {
+  return request.get(`/admin/articles/${id}`);
 }
 
-// 搜索文章
-export const searchArticles = (keyword: string, params?: { page?: number; pageSize?: number }) => {
-  return request.get<ApiResponse<ArticleListResponse>>('/articles/search', {
-    params: { keyword, ...params }
-  })
+// 创建文章
+export function createArticle(data: CreateArticleReq) {
+  return request.post('/admin/articles', data);
 }
 
-// 获取分类列表
-export const getCategories = () => {
-  return request.get<ApiResponse<Category[]>>('/categories')
+// 更新文章
+export function updateArticle(id: number, data: UpdateArticleReq) {
+  return request.put(`/admin/articles/${id}`, data);
 }
 
-// 获取标签列表
-export const getTags = () => {
-  return request.get<ApiResponse<Tag[]>>('/tags')
+// 删除文章
+export function deleteArticle(id: number) {
+  return request.delete(`/admin/articles/${id}`);
 }

@@ -1,8 +1,22 @@
-// 引入变量和混入
-@import './variables.scss';
-@import './mixins.scss';
+// 1. 引入官方模块和外部变量
+@use "sass:color";
+@use './variables.scss' as *;
 
-// 全局重置
+// 2. 混入 (Mixins) 定义区
+@mixin responsive($size) {
+  @if $size == 'sm' {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  }
+}
+
+// 👇 补充缺失的 transition 混入
+@mixin transition($duration: 0.3s, $property: all, $easing: ease) {
+  transition: $property $duration $easing;
+}
+
+// 3. 全局重置
 * {
   margin: 0;
   padding: 0;
@@ -12,40 +26,33 @@
 body {
   font-family: $font-family;
   font-size: $font-size-base;
-  color: #303133;
-  background-color: #F5F7FA;
+  color: var(--text-h);
+  background-color: var(--bg-secondary);
   line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-// 链接样式
+// 4. 链接样式
 a {
   color: $primary-color;
   text-decoration: none;
   &:hover {
-    color: darken($primary-color, 10%);
+    color: color.adjust($primary-color, $lightness: -10%);    
   }
 }
 
-// 标题样式
+// 5. 标题样式
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   line-height: 1.2;
   margin-bottom: $spacing-md;
 }
 
-h1 {
-  font-size: 24px;
-}
+h1 { font-size: 24px; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
 
-h2 {
-  font-size: 20px;
-}
-
-h3 {
-  font-size: 16px;
-}
-
-// 容器样式
+// 6. 容器样式
 .container {
   width: 100%;
   max-width: 1200px;
@@ -56,7 +63,7 @@ h3 {
   }
 }
 
-// 按钮基础样式
+// 7. 按钮基础样式
 .btn {
   display: inline-block;
   padding: $spacing-sm $spacing-md;
@@ -64,7 +71,9 @@ h3 {
   font-size: $font-size-base;
   font-weight: 500;
   cursor: pointer;
+  // 现在这里可以正常调用上面定义的 transition 混入了！
   @include transition;
+  
   &:hover {
     opacity: 0.9;
   }
@@ -80,16 +89,17 @@ h3 {
 }
 
 .btn-default {
-  background-color: #fff;
-  color: #303133;
-  border: 1px solid $border-color;
+  background-color: var(--card-bg);
+  color: var(--text-h);
+  border: 1px solid var(--border);
 }
 
-// 卡片样式
+// 8. 卡片样式
 .card {
-  background-color: #fff;
+  background-color: var(--card-bg);
   border-radius: $border-radius;
-  box-shadow: $box-shadow;
+  box-shadow: var(--shadow);
   padding: $spacing-lg;
   margin-bottom: $spacing-lg;
+  border: 1px solid var(--border);
 }

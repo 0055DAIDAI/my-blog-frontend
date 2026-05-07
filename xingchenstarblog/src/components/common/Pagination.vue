@@ -46,24 +46,25 @@ const changePage = (page: number) => {
 .pagination-btn {
   padding: 6px 12px;
   margin: 0 10px;
-  border: 1px solid #e4e7ed;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  background-color: #fff;
+  background-color: var(--card-bg);
+  color: var(--text-h);
   cursor: pointer;
   transition: all 0.3s;
   &:hover:not(:disabled) {
-    border-color: #409eff;
-    color: #409eff;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
   }
   &:disabled {
     cursor: not-allowed;
-    color: #c0c4cc;
-    border-color: #ebeef5;
+    color: var(--text-secondary);
+    border-color: var(--border);
   }
 }
 
 .pagination-info {
   font-size: 14px;
-  color: #606266;
+  color: var(--text);
 }
 </style>
